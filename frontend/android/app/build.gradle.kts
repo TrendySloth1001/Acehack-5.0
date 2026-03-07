@@ -28,6 +28,11 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        manifestPlaceholders += mapOf(
+            "auth0Domain" to "dev-ks3ui5hc08n22ecd.us.auth0.com",
+            "auth0Scheme" to "com.acehack"
+        )
     }
 
     buildTypes {

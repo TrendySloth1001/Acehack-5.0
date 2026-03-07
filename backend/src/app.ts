@@ -11,8 +11,10 @@ app.use(cors());
 app.use(express.json());
 
 // --- Domain Routes ---
-app.use("/api/hello", helloRoutes);
-app.use("/api/users", userRoutes);
+import { validateToken } from "./shared/middleware/auth";
+
+app.use("/api/hello", validateToken, helloRoutes);
+app.use("/api/users", validateToken, userRoutes);
 
 // --- Health Check ---
 app.get("/health", (_req, res) => {
