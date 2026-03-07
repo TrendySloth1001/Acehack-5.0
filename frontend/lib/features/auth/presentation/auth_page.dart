@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../core/router/app_router.dart';
+import '../../../core/auth/auth_provider.dart';
 
 class AuthPage extends StatefulWidget {
   const AuthPage({super.key});

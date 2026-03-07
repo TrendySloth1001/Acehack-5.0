@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../constants/api_constants.dart';
-import '../router/app_router.dart'; // To access the global authService
+import '../auth/auth_provider.dart';
 
 /// Generic HTTP client wrapper for API calls.
 class ApiClient {

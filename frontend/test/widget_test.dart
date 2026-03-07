@@ -9,8 +9,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:acehack_frontend/main.dart';
 
 void main() {
-  testWidgets('App renders', (WidgetTester tester) async {
+  testWidgets('App renders welcome page', (WidgetTester tester) async {
     await tester.pumpWidget(const AcehackApp());
-    expect(find.text('Acehack'), findsOneWidget);
+    await tester.pumpAndSettle(); // Wait for all animations and routes to settle
+    expect(find.text('Welcome to Acehack'), findsOneWidget);
+    expect(find.text('Continue with Auth0'), findsOneWidget);
   });
 }

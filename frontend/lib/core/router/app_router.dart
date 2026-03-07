@@ -1,31 +1,36 @@
 import 'package:go_router/go_router.dart';
-import '../../features/hello/presentation/pages/hello_page.dart';
-import '../../features/user/presentation/pages/user_list_page.dart';
-import '../../features/auth/presentation/auth_page.dart';
-import '../auth/auth_service.dart';
-
-final authService = AuthService();
+import '../../features/welcome/presentation/welcome_page.dart';
+import '../../features/home/presentation/home_page.dart';
+import '../auth/auth_provider.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
   refreshListenable: authService,
   redirect: (context, state) {
     final isAuthenticated = authService.isAuthenticated;
-    final isAuthRoute = state.matchedLocation == '/auth';
+    final isOnWelcome = state.matchedLocation == '/';
+    final isOnHome = state.matchedLocation == '/home';
 
-    if (!isAuthenticated) {
-      return isAuthRoute ? null : '/auth';
+    // If authenticated and on welcome, redirect to home
+    if (isAuthenticated && isOnWelcome) {
+      return '/home';
     }
 
-    if (isAuthRoute) {
+    // If not authenticated and on home, redirect to welcome
+    if (!isAuthenticated && isOnHome) {
       return '/';
     }
 
     return null;
   },
   routes: [
-    GoRoute(path: '/', builder: (context, state) => const HelloPage()),
-    GoRoute(path: '/users', builder: (context, state) => const UserListPage()),
-    GoRoute(path: '/auth', builder: (context, state) => const AuthPage()),
+    GoRoute(
+      path: '/',
+      builder: (context, state) => const WelcomePage(),
+    ),
+    GoRoute(
+      path: '/home',
+      builder: (context, state) => const HomePage(),
+    ),
   ],
 );
