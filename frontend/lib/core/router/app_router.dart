@@ -24,13 +24,7 @@ final appRouter = GoRouter(
     return null;
   },
   routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const WelcomePage(),
-    ),
-    GoRoute(
-      path: '/home',
-      builder: (context, state) => const HomePage(),
-    ),
+    GoRoute(path: '/', builder: (context, state) => const WelcomePage()),
+    GoRoute(path: '/home', builder: (context, state) => const HomePage()),
   ],
 );

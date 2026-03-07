@@ -39,10 +39,7 @@ class HomePage extends StatelessWidget {
             ),
             if (user?.name != null) ...[
               const SizedBox(height: 8),
-              Text(
-                'Hello, ${user!.name}',
-                style: theme.textTheme.bodyLarge,
-              ),
+              Text('Hello, ${user!.name}', style: theme.textTheme.bodyLarge),
             ],
             if (user?.email != null) ...[
               const SizedBox(height: 4),

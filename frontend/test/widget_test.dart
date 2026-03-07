@@ -11,7 +11,8 @@ import 'package:acehack_frontend/main.dart';
 void main() {
   testWidgets('App renders welcome page', (WidgetTester tester) async {
     await tester.pumpWidget(const AcehackApp());
-    await tester.pumpAndSettle(); // Wait for all animations and routes to settle
+    await tester
+        .pumpAndSettle(); // Wait for all animations and routes to settle
     expect(find.text('Welcome to Acehack'), findsOneWidget);
     expect(find.text('Continue with Auth0'), findsOneWidget);
   });
