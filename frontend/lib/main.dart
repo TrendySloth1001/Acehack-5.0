@@ -14,9 +14,8 @@ class AcehackApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'Acehack',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      theme: AppTheme.neonDark,
+      themeMode: ThemeMode.dark,
       routerConfig: appRouter,
     );
   }
